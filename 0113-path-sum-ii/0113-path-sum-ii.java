@@ -14,15 +14,13 @@
  * }
  */
 class Solution {
-
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        List<List<Integer>> res = new ArrayList<>();
-        
-        if(root == null) return res;
+        if(root == null) return new ArrayList<>();
         else if(root.val == targetSum && root.left == null && root.right == null) {
-            res = new ArrayList<>(List.of(new ArrayList<>(List.of(root.val))));
+            return new ArrayList<>(List.of(new ArrayList<>(List.of(root.val))));
         }
         else {
+            List<List<Integer>> res = new ArrayList<>();
             for(List<Integer> list : pathSum(root.left, targetSum-root.val)) {
                 List<Integer> temp = new ArrayList<>();
                 temp.add(root.val);
@@ -36,8 +34,8 @@ class Solution {
                 temp.addAll(list);
                 res.add(temp);
             }
-        }
 
-        return res;
+            return res;
+        }
     }
 }

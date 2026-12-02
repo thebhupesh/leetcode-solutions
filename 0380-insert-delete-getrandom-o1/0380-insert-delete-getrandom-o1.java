@@ -1,51 +1,40 @@
 class RandomizedSet {
     Map<Integer,Integer> map;
     List<Integer> list;
-    LinkedHashSet<Integer> space;
     Random rand;
 
     public RandomizedSet() {
         map = new HashMap<>();
         list = new ArrayList<>();
-        space = new LinkedHashSet<>();
         rand = new Random();
     }
     
     public boolean insert(int val) {
         if(map.containsKey(val)) return false;
-
         
-        if(space.isEmpty()) {
-            map.put(val,list.size());
-            list.add(val);
-        } else {
-            int pos = space.removeLast();
-            map.put(val,pos);
-            list.set(pos,val);
-        }
+        map.put(val,list.size());
+        list.add(val);
 
         return true;
     }
     
     public boolean remove(int val) {
-        if(map.containsKey(val)) {
-            space.addLast(map.get(val));
-            map.remove(val);
-            return true;
-        }
+        if(!map.containsKey(val)) return false;
 
-        return false;
+        int pos = map.get(val);
+        int lastVal = list.get(list.size()-1);
+
+        list.set(pos,lastVal);
+        map.put(lastVal,pos);
+
+        list.remove(list.size()-1);
+        map.remove(val);
+
+        return true;
     }
     
     public int getRandom() {
-        int len = list.size();
-        int val = rand.nextInt(len);
-
-        while(space.contains(val)) {
-            val = rand.nextInt(len);
-        }
-
-        return list.get(val);
+        return list.get(rand.nextInt(list.size()));
     }
 }
 

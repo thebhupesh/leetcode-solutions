@@ -14,28 +14,24 @@
  * }
  */
 class Solution {
-    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+    private List<List<Integer>> solve(TreeNode root, int sum, int target, List<Integer> path, List<List<Integer>> res) {
         if(root == null) return new ArrayList<>();
-        else if(root.val == targetSum && root.left == null && root.right == null) {
-            return new ArrayList<>(List.of(new ArrayList<>(List.of(root.val))));
-        }
-        else {
-            List<List<Integer>> res = new ArrayList<>();
-            for(List<Integer> list : pathSum(root.left, targetSum-root.val)) {
-                List<Integer> temp = new ArrayList<>();
-                temp.add(root.val);
-                temp.addAll(list);
-                res.add(temp);
-            }
-            
-            for(List<Integer> list : pathSum(root.right, targetSum-root.val)) {
-                List<Integer> temp = new ArrayList<>();
-                temp.add(root.val);
-                temp.addAll(list);
-                res.add(temp);
-            }
 
-            return res;
-        }
+        sum += root.val;
+        path.add(root.val);
+
+        if(root.left == null && root.right == null && sum == target) res.add(new ArrayList<>(path));
+
+        solve(root.left,sum,target,path,res);
+        solve(root.right,sum,target,path,res);
+        path.remove(path.size()-1);
+
+        return res;
+    }
+
+    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+        List<List<Integer>> res = new ArrayList<>();
+
+        return solve(root,0,targetSum,new ArrayList<>(),res);
     }
 }

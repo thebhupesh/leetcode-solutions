@@ -22,7 +22,7 @@ class Solution {
 
         while(!queue.isEmpty()) {
             int cnt = queue.size();
-            int first = 0;
+            int first = queue.peek().getValue();
             int last = 0;
 
             while(cnt > 0) {
@@ -30,8 +30,6 @@ class Solution {
                 TreeNode node = curr.getKey();
                 int pos = curr.getValue();
                 int childPos = (pos-1)*2+1;
-
-                if(first == 0) first = pos;
 
                 if(node.left != null) queue.offer(new Pair<>(node.left,childPos));
                 if(node.right != null) queue.offer(new Pair<>(node.right,childPos+1));

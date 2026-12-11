@@ -15,12 +15,10 @@
  */
 class Solution {
     public int widthOfBinaryTree(TreeNode root) {
-        ArrayDeque<TreeNode> queue = new ArrayDeque<>();
-        Map<TreeNode,Integer> map = new HashMap<>();
+        ArrayDeque<Pair<TreeNode,Integer>> queue = new ArrayDeque<>();
         int res = 0;
 
-        queue.offer(root);
-        map.put(root,1);
+        queue.offer(new Pair<>(root,1));
 
         while(!queue.isEmpty()) {
             int cnt = queue.size();
@@ -28,24 +26,18 @@ class Solution {
             int last = 0;
 
             while(cnt > 0) {
-                TreeNode curr = queue.poll();
-                int pos = map.get(curr);
-                int nodeCnt = (pos-1)*2+1;
+                Pair<TreeNode,Integer> curr = queue.poll();
+                TreeNode node = curr.getKey();
+                int pos = curr.getValue();
+                int childPos = (pos-1)*2+1;
 
                 if(first == 0) first = pos;
 
-                if(curr.left != null) {
-                    queue.offer(curr.left);
-                    map.put(curr.left,nodeCnt);
-                }
-                if(curr.right != null) {
-                    queue.offer(curr.right);
-                    map.put(curr.right,nodeCnt+1);
-                }   
-
+                if(node.left != null) queue.offer(new Pair<>(node.left,childPos));
+                if(node.right != null) queue.offer(new Pair<>(node.right,childPos+1));
+                
                 cnt--;
-
-                if(cnt == 0) last = map.get(curr);
+                last = pos;
             }
 
             res = Math.max(res,last-first+1);

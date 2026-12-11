@@ -18,7 +18,7 @@ class Solution {
         ArrayDeque<Pair<TreeNode,Integer>> queue = new ArrayDeque<>();
         int res = 0;
 
-        queue.offer(new Pair<>(root,1));
+        queue.offer(new Pair<>(root,0));
 
         while(!queue.isEmpty()) {
             int cnt = queue.size();
@@ -28,17 +28,16 @@ class Solution {
             while(cnt > 0) {
                 Pair<TreeNode,Integer> curr = queue.poll();
                 TreeNode node = curr.getKey();
-                int pos = curr.getValue();
-                int childPos = (pos-1)*2+1;
+                int pos = curr.getValue()-first;
 
-                if(node.left != null) queue.offer(new Pair<>(node.left,childPos));
-                if(node.right != null) queue.offer(new Pair<>(node.right,childPos+1));
+                if(node.left != null) queue.offer(new Pair<>(node.left,pos*2));
+                if(node.right != null) queue.offer(new Pair<>(node.right,(pos*2)+1));
                 
                 cnt--;
                 last = pos;
             }
 
-            res = Math.max(res,last-first+1);
+            res = Math.max(res,last+1);
         }
 
         return res;

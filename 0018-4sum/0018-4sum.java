@@ -1,9 +1,11 @@
 class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
-        Arrays.sort(nums);
-
         int len = nums.length;
         List<List<Integer>> res = new ArrayList<>();
+
+        if(len < 4) return res;
+        
+        Arrays.sort(nums);
 
         for(int i=0; i<len-3;) {
             if((long)nums[i]+nums[i+1]+nums[i+2]+nums[i+3] > target) break;

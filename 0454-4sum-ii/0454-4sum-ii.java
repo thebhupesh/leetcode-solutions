@@ -11,31 +11,10 @@ class Solution {
             }
         }
 
-        Arrays.sort(nums3);
-        Arrays.sort(nums4);
-
-        for(int i=0; i<len;) {
-            int temp = nums3[i];
-            int cnt1 = 0;
-
-            do {
-                cnt1++;
-                i++;
-            } while(i<len && nums3[i] == nums3[i-1]);
-
-            for(int j=0; j<len;) {
-                int sum = (-1)*(temp+nums4[j]);
-                
-                if(map.containsKey(sum)) {
-                    int cnt2 = 0;
-
-                    do {
-                        cnt2++;
-                        j++;
-                    } while(j<len && nums4[j] == nums4[j-1]);
-
-                    res += (cnt1*cnt2*map.get(sum));
-                } else j++;
+        for(int i=0; i<len; i++) {
+            for(int j=0; j<len; j++) {
+                int sum = (-1)*(nums3[i]+nums4[j]);
+                if(map.containsKey(sum)) res += map.get(sum);
             }
         }
 

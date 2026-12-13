@@ -13,8 +13,8 @@ class Solution {
 
         for(int i=0; i<len; i++) {
             for(int j=0; j<len; j++) {
-                int sum = (-1)*(nums3[i]+nums4[j]);
-                if(map.containsKey(sum)) res += map.get(sum);
+                int sum = -(nums3[i]+nums4[j]);
+                res += map.getOrDefault(sum,0);
             }
         }
 

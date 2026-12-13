@@ -2,31 +2,32 @@ class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         Arrays.sort(nums);
 
+        int len = nums.length;
         List<List<Integer>> res = new ArrayList<>();
 
-        for(int i=0; i<nums.length-2; i++) {
-            int target = -(nums[i]);
+        for(int i=0; i<len-2;) {
+            int left = i+1;
+            int right = len-1;
+            int prev = nums[i];
 
-            if(nums[i] > 0) break; 
+            while(left < right) {
+                int val = prev+nums[left]+nums[right];
+                if(val == 0) {
+                    res.add(new ArrayList<>(List.of(prev,nums[left],nums[right])));
 
-            if(i>0 && nums[i] == nums[i-1]) continue;
-
-            int m = i+1;
-            int n = nums.length-1;
-
-            while(m<n) {
-                int val = nums[m]+nums[n];
-                if(val == target) {
-                    res.add(List.of(nums[i],nums[m],nums[n]));
-
-                    m++;
-                    n--;
-
-                    while(m < n && nums[m] == nums[m-1]) m++;
-                    while(n > m && nums[n] == nums[n+1]) n--;
-                } else if(val > target) n--;
-                else m++;
+                    int temp = nums[left];
+                    while(left < right && nums[left] == temp) left++;
+                    
+                    temp = nums[right];
+                    while(right > left && nums[right] == temp) right--;
+                }
+                else if(val > 0) right--;
+                else left++;
             }
+
+            do {
+                i++;
+            } while(i < len-2 && nums[i] == prev);
         }
 
         return res;

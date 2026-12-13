@@ -6,6 +6,8 @@ class Solution {
         List<List<Integer>> res = new ArrayList<>();
 
         for(int i=0; i<len-2;) {
+            if(nums[i] > 0) break;
+            
             int left = i+1;
             int right = len-1;
             int prev = nums[i];

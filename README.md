@@ -83,6 +83,7 @@ A collection of LeetCode questions.
 | [1046-last-stone-weight](https://github.com/thebhupesh/leetcode-solutions/tree/master/1046-last-stone-weight) |
 | [1584-min-cost-to-connect-all-points](https://github.com/thebhupesh/leetcode-solutions/tree/master/1584-min-cost-to-connect-all-points) |
 | [2239-find-closest-number-to-zero](https://github.com/thebhupesh/leetcode-solutions/tree/master/2239-find-closest-number-to-zero) |
+| [2761-prime-pairs-with-target-sum](https://github.com/thebhupesh/leetcode-solutions/tree/master/2761-prime-pairs-with-target-sum) |
 | [3483-unique-3-digit-even-numbers](https://github.com/thebhupesh/leetcode-solutions/tree/master/3483-unique-3-digit-even-numbers) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/thebhupesh/leetcode-solutions/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
 | [3568-minimum-moves-to-clean-the-classroom](https://github.com/thebhupesh/leetcode-solutions/tree/master/3568-minimum-moves-to-clean-the-classroom) |
@@ -447,6 +448,7 @@ A collection of LeetCode questions.
 | [0836-rectangle-overlap](https://github.com/thebhupesh/leetcode-solutions/tree/master/0836-rectangle-overlap) |
 | [0973-k-closest-points-to-origin](https://github.com/thebhupesh/leetcode-solutions/tree/master/0973-k-closest-points-to-origin) |
 | [1401-circle-and-rectangle-overlapping](https://github.com/thebhupesh/leetcode-solutions/tree/master/1401-circle-and-rectangle-overlapping) |
+| [2761-prime-pairs-with-target-sum](https://github.com/thebhupesh/leetcode-solutions/tree/master/2761-prime-pairs-with-target-sum) |
 | [2807-insert-greatest-common-divisors-in-linked-list](https://github.com/thebhupesh/leetcode-solutions/tree/master/2807-insert-greatest-common-divisors-in-linked-list) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/thebhupesh/leetcode-solutions/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
 | [3870-count-commas-in-range](https://github.com/thebhupesh/leetcode-solutions/tree/master/3870-count-commas-in-range) |
@@ -650,6 +652,7 @@ A collection of LeetCode questions.
 ## Enumeration
 |  |
 | ------- |
+| [2761-prime-pairs-with-target-sum](https://github.com/thebhupesh/leetcode-solutions/tree/master/2761-prime-pairs-with-target-sum) |
 | [3483-unique-3-digit-even-numbers](https://github.com/thebhupesh/leetcode-solutions/tree/master/3483-unique-3-digit-even-numbers) |
 ## DP on Trees
 |  |
@@ -719,6 +722,7 @@ A collection of LeetCode questions.
 ## Number Theory
 |  |
 | ------- |
+| [2761-prime-pairs-with-target-sum](https://github.com/thebhupesh/leetcode-solutions/tree/master/2761-prime-pairs-with-target-sum) |
 | [2807-insert-greatest-common-divisors-in-linked-list](https://github.com/thebhupesh/leetcode-solutions/tree/master/2807-insert-greatest-common-divisors-in-linked-list) |
 ## Range Minimum/Maximum Query
 |  |
